@@ -86,6 +86,16 @@ console.log(watched);
 - **KWD** - Kuwaiti Dinar
 - **IQD** - Iraqi Dinar
 
+## How prices are quoted
+
+Prices follow the local market, so they do not all point the same way:
+
+- **EUR, GBP, CHF, KWD, CAD, AUD**: dollars for 1 unit (`1.0685` means 1 EUR = 1.0685 USD)
+- **NOK, SEK, DKK**: dollars for 10 units
+- **All others**: units for 1 dollar (`1685` means 1 USD = 1685 IQD)
+
+`convert()` takes care of this for you.
+
 ## API Reference
 
 ### Client Configuration

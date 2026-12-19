@@ -20,6 +20,13 @@ import {
   PollingConfig,
 } from './types';
 
+// The market quotes these as dollars for this many units (1 EUR = 1.07 USD, 10 NOK = 0.89 USD).
+// Every other currency is quoted as units for one dollar (1 USD = 1685 IQD).
+const DOLLARS_PER_UNITS: Partial<Record<SupportedCurrency, number>> = {
+  EUR: 1, GBP: 1, CHF: 1, KWD: 1, CAD: 1, AUD: 1,
+  NOK: 10, SEK: 10, DKK: 10,
+};
+
 export class WorxClient {
   private readonly apiToken: string;
   private readonly timeout: number;
@@ -330,16 +337,18 @@ export class WorxClient {
       return null;
     }
 
-    const fromRate = ratesCache.rates.find(r => r.currency === fromCurrency.toUpperCase());
-    const toRate = ratesCache.rates.find(r => r.currency === toCurrency.toUpperCase());
+    const unitsPerDollar = (currency: string): number | null => {
+      const code = currency.toUpperCase() as SupportedCurrency;
+      if (code === 'USD') return 1; // The base currency is not listed among the rates
+      const price = ratesCache.rates.find(r => r.currency === code)?.price;
+      if (!price) return null;
+      const units = DOLLARS_PER_UNITS[code];
+      return units ? units / price : price;
+    };
 
-    if (!fromRate || !toRate) {
-      return null;
-    }
-
-    // Convert through USD as base currency
-    const amountInUSD = amount / fromRate.price;
-    return amountInUSD * toRate.price;
+    const from = unitsPerDollar(fromCurrency);
+    const to = unitsPerDollar(toCurrency);
+    return from === null || to === null ? null : (amount / from) * to;
   }
 
   /**

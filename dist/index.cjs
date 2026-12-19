@@ -88,7 +88,7 @@ class WorxClient {
         const headers = {
             'Authorization': `Bearer ${this.apiToken}`,
             'Content-Type': 'application/json',
-            'User-Agent': 'worx-currency-sdk/1.0.0',
+            'User-Agent': 'worx-currency-sdk/1.2.0',
             ...options.headers,
         };
         let lastError;
@@ -206,6 +206,21 @@ class WorxClient {
     async getCurrencies(options) {
         const response = await this.makeRequest('/currencies', {}, options);
         return response.data;
+    }
+    /**
+     * Get the latest gold and silver prices. Paid plans only: on the free plan
+     * this throws a WorxError with the code PLAN_UPGRADE_REQUIRED.
+     */
+    async getGoldPrices(options) {
+        const cacheKey = 'gold';
+        const cached = this.getFromCache(cacheKey);
+        if (cached) {
+            return cached;
+        }
+        const response = await this.makeRequest('/gold', {}, options);
+        const data = response.data;
+        this.setCache(cacheKey, data);
+        return data;
     }
     /**
      * Check if a currency is supported
@@ -428,13 +443,13 @@ function getCurrencySymbol(currency) {
  * WORX Currency Exchange SDK
  * Professional TypeScript SDK for real-time currency exchange rates
  *
- * @version 1.0.0
+ * @version 1.2.0
  * @author WORX Team
  * @license MIT
  */
 // Main Client
 // Version info
-const VERSION = '1.0.0';
+const VERSION = '1.2.0';
 
 exports.VERSION = VERSION;
 exports.WorxClient = WorxClient;
@@ -445,4 +460,4 @@ exports.default = WorxClient;
 exports.formatCurrency = formatCurrency;
 exports.getCurrencySymbol = getCurrencySymbol;
 exports.validateCurrencyCode = validateCurrencyCode;
-//# sourceMappingURL=index.js.map
+//# sourceMappingURL=index.cjs.map

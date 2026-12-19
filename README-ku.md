@@ -200,6 +200,19 @@ const currencies = await client.getCurrencies();
 // - metadata: دراوی بنەڕەت، دراوە پشتگیریکراوەکان، کاتی دوایین نوێکردنەوە
 ```
 
+#### `getGoldPrices(options?: RequestOptions)`
+
+دوایین نرخی زێڕ و زیو وەربگرە. **تەنها بۆ پلانە پارەدارەکان**: لە پلانی خۆڕایی `WorxError` بە کۆدی `PLAN_UPGRADE_REQUIRED` دەدات.
+
+```typescript
+const { gold, silver } = await client.getGoldPrices();
+
+gold.ounceUsd;                                          // ئۆنسەی جیهانی، دۆلار
+gold.mithqalIqd.find((item) => item.karat === 21)?.price; // مسقاڵی 21 (5 گرام)، دینار
+gold.bar995KgUsd.sell;                                  // باڕی 1 کیلۆ، دۆلار
+silver.gramIqd;                                         // یەک گرام، دینار
+```
+
 #### `getAccountInfo(options?: RequestOptions)`
 
 بەدەستهێنانی زانیاریی هەژمار لەگەڵ سنووری نرخ و وردەکاریی اشتراک.
@@ -289,6 +302,7 @@ try {
 - `UNAUTHORIZED` - تۆکینی API نادروست
 - `RATE_LIMIT_EXCEEDED` - سنووری نرخ تێپەڕێنراوە، retryAfter بپشکنە
 - `SUBSCRIPTION_LIMIT_EXCEEDED` - سنووری ڕۆژانەی اشتراک گەیشتە
+- `PLAN_UPGRADE_REQUIRED` - پلانەکەت ئەم داتایەی تێدا نییە (نرخی زێڕ لە پلانی خۆڕایی)
 - `VALIDATION_ERROR` - پارامیتەری هاتووی نادروست
 - `CURRENCY_NOT_FOUND` - دراو بەردەست نییە
 - `WATCH_LIMIT_EXCEEDED` - زۆرترین دراوی چاودێریکراو گەیشتە

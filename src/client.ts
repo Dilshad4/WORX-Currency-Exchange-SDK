@@ -13,6 +13,7 @@ import {
   AddWatchResponse,
   RemoveWatchResponse,
   CurrenciesResponse,
+  GoldPricesResponse,
   SupportedCurrency,
   RequestOptions,
   CacheEntry,
@@ -104,7 +105,7 @@ export class WorxClient {
     const headers = {
       'Authorization': `Bearer ${this.apiToken}`,
       'Content-Type': 'application/json',
-      'User-Agent': 'worx-currency-sdk/1.0.0',
+      'User-Agent': 'worx-currency-sdk/1.2.0',
       ...options.headers,
     };
 
@@ -262,6 +263,25 @@ export class WorxClient {
   async getCurrencies(options?: RequestOptions): Promise<CurrenciesResponse> {
     const response = await this.makeRequest<CurrenciesResponse>('/currencies', {}, options);
     return response.data!;
+  }
+
+  /**
+   * Get the latest gold and silver prices. Paid plans only: on the free plan
+   * this throws a WorxError with the code PLAN_UPGRADE_REQUIRED.
+   */
+  async getGoldPrices(options?: RequestOptions): Promise<GoldPricesResponse> {
+    const cacheKey = 'gold';
+
+    const cached = this.getFromCache<GoldPricesResponse>(cacheKey);
+    if (cached) {
+      return cached;
+    }
+
+    const response = await this.makeRequest<GoldPricesResponse>('/gold', {}, options);
+    const data = response.data!;
+    this.setCache(cacheKey, data);
+
+    return data;
   }
 
   /**

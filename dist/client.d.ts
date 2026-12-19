@@ -2,7 +2,7 @@
  * WORX Currency Exchange SDK Client
  * Professional TypeScript SDK for WORX v1 Currency Exchange API
  */
-import { WorxConfig, RatesResponse, CurrencyResponse, WatchedCurrenciesResponse, AddWatchResponse, RemoveWatchResponse, CurrenciesResponse, SupportedCurrency, RequestOptions, PollingConfig } from './types';
+import { WorxConfig, RatesResponse, CurrencyResponse, WatchedCurrenciesResponse, AddWatchResponse, RemoveWatchResponse, CurrenciesResponse, GoldPricesResponse, SupportedCurrency, RequestOptions, PollingConfig } from './types';
 export declare class WorxClient {
     private readonly apiToken;
     private readonly timeout;
@@ -62,6 +62,11 @@ export declare class WorxClient {
      * Includes watched status and current rates
      */
     getCurrencies(options?: RequestOptions): Promise<CurrenciesResponse>;
+    /**
+     * Get the latest gold and silver prices. Paid plans only: on the free plan
+     * this throws a WorxError with the code PLAN_UPGRADE_REQUIRED.
+     */
+    getGoldPrices(options?: RequestOptions): Promise<GoldPricesResponse>;
     /**
      * Check if a currency is supported
      * @param currency Currency code to check

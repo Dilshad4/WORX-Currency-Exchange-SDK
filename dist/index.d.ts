@@ -151,6 +151,37 @@ interface CurrenciesResponse {
         lastUpdated: number | null;
     };
 }
+interface BuySell {
+    buy: number;
+    sell: number;
+}
+interface GoldKaratPrice {
+    karat: number;
+    /** Iraqi dinars for one mithqal (5 grams) */
+    price: number;
+}
+interface GoldPricesResponse {
+    gold: {
+        /** World price of one ounce, in US dollars */
+        ounceUsd: number;
+        /** Kurdistan price per mithqal (5 grams) in Iraqi dinars, purest karat first */
+        mithqalIqd: GoldKaratPrice[];
+        /** One kilogram bar of 995 gold, in US dollars */
+        bar995KgUsd: BuySell;
+    };
+    silver: {
+        /** World price of one ounce, in US dollars */
+        ounceUsd: number;
+        /** One gram, in Iraqi dinars */
+        gramIqd: number;
+        /** One kilogram bar of 999 silver, in US dollars */
+        bar999KgUsd: BuySell;
+    };
+    /** Last time the source confirmed these prices */
+    lastUpdated: string;
+    /** Last time any of these prices changed */
+    lastChanged: string;
+}
 interface WorxConfig {
     apiToken: string;
     baseUrl?: string;
@@ -263,6 +294,11 @@ declare class WorxClient {
      */
     getCurrencies(options?: RequestOptions): Promise<CurrenciesResponse>;
     /**
+     * Get the latest gold and silver prices. Paid plans only: on the free plan
+     * this throws a WorxError with the code PLAN_UPGRADE_REQUIRED.
+     */
+    getGoldPrices(options?: RequestOptions): Promise<GoldPricesResponse>;
+    /**
      * Check if a currency is supported
      * @param currency Currency code to check
      */
@@ -348,12 +384,12 @@ declare function getCurrencySymbol(currency: SupportedCurrency): string;
  * WORX Currency Exchange SDK
  * Professional TypeScript SDK for real-time currency exchange rates
  *
- * @version 1.0.0
+ * @version 1.2.0
  * @author WORX Team
  * @license MIT
  */
 
-declare const VERSION = "1.0.0";
+declare const VERSION = "1.2.0";
 
 export { VERSION, WorxClient, WorxError, calculatePercentageChange, createWorxClient, WorxClient as default, formatCurrency, getCurrencySymbol, validateCurrencyCode };
-export type { AddWatchResponse, ApiResponse, CacheEntry, CurrenciesResponse, Currency, CurrencyAnalytics, CurrencyRate, CurrencyResponse, CurrencyWithRate, DetailedCurrency, PollingConfig, RateHistory, RatesResponse, RemoveWatchResponse, RequestOptions, SupportedCurrency, WatchSummary, WatchedCurrenciesResponse, WatchedCurrency, WebhookData, WorxConfig };
+export type { AddWatchResponse, ApiResponse, BuySell, CacheEntry, CurrenciesResponse, Currency, CurrencyAnalytics, CurrencyRate, CurrencyResponse, CurrencyWithRate, DetailedCurrency, GoldKaratPrice, GoldPricesResponse, PollingConfig, RateHistory, RatesResponse, RemoveWatchResponse, RequestOptions, SupportedCurrency, WatchSummary, WatchedCurrenciesResponse, WatchedCurrency, WebhookData, WorxConfig };

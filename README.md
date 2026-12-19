@@ -200,6 +200,19 @@ const currencies = await client.getCurrencies();
 // - metadata: Base currency, supported currencies, last updated time
 ```
 
+#### `getGoldPrices(options?: RequestOptions)`
+
+Get the latest gold and silver prices. **Paid plans only** (Pro, Business, Platinum and Custom): on the free plan it throws a `WorxError` with the code `PLAN_UPGRADE_REQUIRED`.
+
+```typescript
+const { gold, silver } = await client.getGoldPrices();
+
+gold.ounceUsd;                                          // World ounce, USD
+gold.mithqalIqd.find((item) => item.karat === 21)?.price; // 21 karat mithqal (5 grams), IQD
+gold.bar995KgUsd.sell;                                  // 1 kg bar of 995 gold, USD
+silver.gramIqd;                                         // One gram, IQD
+```
+
 #### `getAccountInfo(options?: RequestOptions)`
 
 Get account information including rate limits and subscription details.
@@ -289,6 +302,7 @@ try {
 - `UNAUTHORIZED` - Invalid API token
 - `RATE_LIMIT_EXCEEDED` - Rate limit exceeded, check retryAfter
 - `SUBSCRIPTION_LIMIT_EXCEEDED` - Daily subscription limit reached
+- `PLAN_UPGRADE_REQUIRED` - The current plan does not include this data (gold prices on the free plan)
 - `VALIDATION_ERROR` - Invalid input parameters
 - `CURRENCY_NOT_FOUND` - Currency not available
 - `WATCH_LIMIT_EXCEEDED` - Maximum watched currencies reached

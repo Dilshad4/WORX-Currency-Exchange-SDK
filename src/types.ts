@@ -173,6 +173,41 @@ export interface CurrenciesResponse {
   };
 }
 
+// Gold and Silver (paid plans)
+export interface BuySell {
+  buy: number;
+  sell: number;
+}
+
+export interface GoldKaratPrice {
+  karat: number;
+  /** Iraqi dinars for one mithqal (5 grams) */
+  price: number;
+}
+
+export interface GoldPricesResponse {
+  gold: {
+    /** World price of one ounce, in US dollars */
+    ounceUsd: number;
+    /** Kurdistan price per mithqal (5 grams) in Iraqi dinars, purest karat first */
+    mithqalIqd: GoldKaratPrice[];
+    /** One kilogram bar of 995 gold, in US dollars */
+    bar995KgUsd: BuySell;
+  };
+  silver: {
+    /** World price of one ounce, in US dollars */
+    ounceUsd: number;
+    /** One gram, in Iraqi dinars */
+    gramIqd: number;
+    /** One kilogram bar of 999 silver, in US dollars */
+    bar999KgUsd: BuySell;
+  };
+  /** Last time the source confirmed these prices */
+  lastUpdated: string;
+  /** Last time any of these prices changed */
+  lastChanged: string;
+}
+
 // SDK Configuration
 export interface WorxConfig {
   apiToken: string;

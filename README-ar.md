@@ -200,6 +200,19 @@ const currencies = await client.getCurrencies();
 // - metadata: العملة الأساسية والعملات المدعومة ووقت آخر تحديث
 ```
 
+#### `getGoldPrices(options?: RequestOptions)`
+
+احصل على أحدث أسعار الذهب والفضة. **للخطط المدفوعة فقط**: في الخطة المجانية يتم رمي `WorxError` بالرمز `PLAN_UPGRADE_REQUIRED`.
+
+```typescript
+const { gold, silver } = await client.getGoldPrices();
+
+gold.ounceUsd;                                          // الأونصة العالمية، دولار
+gold.mithqalIqd.find((item) => item.karat === 21)?.price; // مثقال عيار 21 (5 غرامات)، دينار
+gold.bar995KgUsd.sell;                                  // سبيكة 1 كغ، دولار
+silver.gramIqd;                                         // غرام واحد، دينار
+```
+
 #### `getAccountInfo(options?: RequestOptions)`
 
 احصل على معلومات الحساب بما في ذلك حدود المعدل وتفاصيل الاشتراك.
@@ -289,6 +302,7 @@ try {
 - `UNAUTHORIZED` - رمز API غير صالح
 - `RATE_LIMIT_EXCEEDED` - تم تجاوز حد المعدل، تحقق من retryAfter
 - `SUBSCRIPTION_LIMIT_EXCEEDED` - تم الوصول لحد الاشتراك اليومي
+- `PLAN_UPGRADE_REQUIRED` - الخطة الحالية لا تشمل هذه البيانات (أسعار الذهب في الخطة المجانية)
 - `VALIDATION_ERROR` - معاملات إدخال غير صالحة
 - `CURRENCY_NOT_FOUND` - العملة غير متاحة
 - `WATCH_LIMIT_EXCEEDED` - تم الوصول للحد الأقصى من العملات المراقبة
